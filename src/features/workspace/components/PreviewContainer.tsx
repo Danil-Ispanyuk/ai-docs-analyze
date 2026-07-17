@@ -84,7 +84,7 @@ export function PreviewContainer({
 
 	return (
 		<>
-			<div className="col-span-full grid grid-cols-3 gap-1 rounded-2xl border border-border bg-background p-1 md:hidden">
+			<div className="col-span-full grid grid-cols-3 gap-1 rounded-2xl border border-border bg-background p-1 lg:hidden">
 				{tabs.map((item) => (
 					<Button
 						variant="secondary"
@@ -112,13 +112,13 @@ export function PreviewContainer({
 				onSelectAll={handleSelectAll}
 				onSelectDocument={handleSelectDocument}
 				onSelectFolder={handleSelectFolder}
-				className={cn(tab === "documents" ? "flex" : "hidden", "md:flex")}
+				className={cn(tab === "documents" ? "flex" : "hidden", "lg:flex")}
 			/>
 
 			<div
 				className={cn(
 					tab === "preview" ? "block" : "hidden",
-					"min-h-0 overflow-hidden rounded-2xl border border-border bg-muted/30 shadow-sm md:block",
+					"min-h-0 overflow-hidden rounded-2xl border border-border bg-muted/30 shadow-sm lg:block",
 				)}
 			>
 				<FilePreview
@@ -138,7 +138,7 @@ export function PreviewContainer({
 				initialMessages={initialMessages}
 				onSourceClick={handleSourceClick}
 				disabledReason={chatDisabledReason}
-				className={cn(tab === "chat" ? "flex" : "hidden", "md:flex")}
+				className={cn(tab === "chat" ? "flex" : "hidden", "lg:flex")}
 			/>
 		</>
 	);

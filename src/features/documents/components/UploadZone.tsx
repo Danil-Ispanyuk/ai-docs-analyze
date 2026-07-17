@@ -368,7 +368,7 @@ export function UploadZone({
 			)}
 
 			{documents.length > 0 && isAllActive && (
-				<div className="flex gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs text-foreground/70 md:hidden">
+				<div className="flex gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs text-foreground/70 lg:hidden">
 					<HugeiconsIcon
 						icon={InformationCircleIcon}
 						className="mt-0.5 size-4 shrink-0 text-primary"

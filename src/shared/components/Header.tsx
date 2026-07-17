@@ -19,9 +19,9 @@ export function Header({ isGuest, email, fullName, plan }: HeaderProps) {
 	const t = useT();
 
 	return (
-		<header className="flex items-center justify-between gap-2 border-b border-border bg-background/80 px-3 py-3 backdrop-blur sm:gap-4 sm:px-6">
+		<header className="flex items-center justify-between gap-2 border-b border-border bg-background/80 px-3 py-3 backdrop-blur lg:gap-4 lg:px-6">
 			<Logo isGuest={isGuest} />
-			<div className="flex items-center gap-1.5 sm:gap-3">
+			<div className="flex items-center gap-1.5 lg:gap-3">
 				<LocaleSwitcher />
 				{isGuest ? (
 					<>
@@ -35,7 +35,7 @@ export function Header({ isGuest, email, fullName, plan }: HeaderProps) {
 				) : (
 					plan !== PLAN_TYPES.PRO && !isGuest && <UpgradeButton />
 				)}
-				<span className="hidden text-sm text-foreground/60 sm:inline">
+				<span className="hidden text-sm text-foreground/60 lg:inline">
 					{isGuest
 						? t("workspace.guestSession")
 						: t("workspace.greeting", { name: fullName?.trim() || email })}
@@ -45,13 +45,13 @@ export function Header({ isGuest, email, fullName, plan }: HeaderProps) {
 						<Button
 							variant="ghost"
 							size="sm"
-							className="hidden sm:inline-flex"
+							className="hidden lg:inline-flex"
 							render={<Link href="/profile" />}
 						>
 							{t("workspace.profile")}
 						</Button>
-						<LogoutButton className="hidden sm:inline-flex" />
-						<AccountMenu className="sm:hidden" />
+						<LogoutButton className="hidden lg:inline-flex" />
+						<AccountMenu className="lg:hidden" />
 					</>
 				)}
 			</div>
