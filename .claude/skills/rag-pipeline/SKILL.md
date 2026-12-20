@@ -25,7 +25,7 @@ Two pipelines over one vector store. The model never sees whole documents — on
 2. Embed the last user message with the same embedding model
 3. `supabase.rpc("match_chunks", ...)` — cosine similarity, **RLS-enforced and filtered by `auth.uid()`** (defined in `prisma/sql/ragSetup.sql`)
 4. Build instructions: answer ONLY from context, say "don't know" otherwise
-5. `streamText` (`gpt-4o-mini`) merged into `createUIMessageStream`; sources (unique file+page) are written first as a `data-sources` part of `ChatMessage` (`src/lib/chat.ts`)
+5. `streamText` (`gpt-5.4-mini`) merged into `createUIMessageStream`; sources (unique file+page) are written first as a `data-sources` part of `ChatMessage` (`src/lib/chat.ts`)
 
 Client side: `useChat` in `src/components/workspace/ChatZone.tsx`; clicking a citation drives `PdfViewer` (react-pdf) to the page.
 

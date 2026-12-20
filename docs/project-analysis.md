@@ -14,7 +14,7 @@ A single Next.js 16 (App Router) application — there is **no separate backend*
 The core design is **RAG with two pipelines over one vector store**:
 
 - **Ingestion** (once per document): upload PDF → Supabase Storage → extract text per page (`unpdf`) → split into overlapping ~1000-char chunks (`src/lib/chunk.ts`, hand-written — no LangChain/LlamaIndex by design) → embed each chunk (`text-embedding-3-small`, 1536 dims) → insert chunk text + embedding + metadata into the `chunks` table (`pgvector`). Plan limits (file size, file count) are enforced **before** ingestion.
-- **Query** (per question): plan gate (token/request budget) → embed the question → cosine-similarity search via the `match_chunks` Postgres function (top-k, RLS-scoped to the current user) → build a system prompt containing only the retrieved chunks → stream the `gpt-4o-mini` answer to the client with a `data-sources` UI-message part carrying citations. Token usage is metered back on finish. The model never sees whole documents.
+- **Query** (per question): plan gate (token/request budget) → embed the question → cosine-similarity search via the `match_chunks` Postgres function (top-k, RLS-scoped to the current user) → build a system prompt containing only the retrieved chunks → stream the `gpt-5.4-mini` answer to the client with a `data-sources` UI-message part carrying citations. Token usage is metered back on finish. The model never sees whole documents.
 
 On top of the RAG core sit four supporting concerns added since the MVP: **password recovery**, **billing & plan limits** (Stripe test mode), a **guest/demo mode** (anonymous sign-in), and **global toast** feedback.
 
@@ -151,7 +151,7 @@ Browser (ChatZone: useChat + DefaultChatTransport)
      ├─ group chunks by (document, page) → sources[] carrying every chunk's text (snippets, for highlighting)
      ├─ createUIMessageStream:
      │     writer.write({ type: "data-sources", id: "sources", data: sources })   ← citations first
-     │     streamText(gpt-4o-mini, instructions = "answer ONLY from context…" + chunks,
+     │     streamText(gpt-5.4-mini, instructions = "answer ONLY from context…" + chunks,
      │                onFinish → increment_usage(totalTokens))
      └─ stream merged back as UI messages
  ← ChatZone renders text + source chips; a chip calls onSourceClick(documentId, page, snippets) →

@@ -43,7 +43,7 @@ Tests run on **Vitest**: `pnpm test` (run once), `pnpm test:watch`; specs are co
 - Vercel AI SDK v7 (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`): `useChat` on the client, `streamText` + `createUIMessageStream` on the server
 - Supabase: Postgres + `pgvector` + Auth (`@supabase/ssr`) + Storage; RLS on all user data
 - Prisma 7: **schema + migrations only** (see Data access below)
-- Models: `text-embedding-3-small` (1536 dims) for embeddings; `gpt-4o-mini` for answers
+- Models: `text-embedding-3-small` (1536 dims) for embeddings; `gpt-5.4-mini` for answers
 - PDF: `unpdf` for server-side text extraction; `react-pdf` for the client preview. Chunking is hand-written (`src/features/documents/lib/chunk.ts`) — do not add LangChain / LlamaIndex.
 - i18n: `next-intl` with a cookie-based locale (no URL routing)
 - Forms: `react-hook-form` + `zod` (schemas colocated per feature in `src/features/<domain>/validators.ts`); HugeIcons re-exported from `src/shared/assets/icons`

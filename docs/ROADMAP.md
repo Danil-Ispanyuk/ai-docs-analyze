@@ -76,7 +76,7 @@ code live in [TECH_DEBT.md](./TECH_DEBT.md).
   (merchant-of-record, handle VAT, support UA payouts).
 
 **Limit model** — gate on **file size** + a **token budget** (tokens map directly to
-OpenAI cost: embeddings + gpt-4o-mini). File size bounds one-time ingestion cost; the
+OpenAI cost: embeddings + gpt-5.4-mini). File size bounds one-time ingestion cost; the
 token budget meters recurring chat cost.
 
 | Plan                  | File size | Files | Token budget           | Requests     | Auto-expiry    |
@@ -85,7 +85,7 @@ token budget meters recurring chat cost.
 | **Free** (registered) | ≤ 5 MB    | —     | monthly (~500k)        | —            | no             |
 | **Pro**               | no limit* | —     | large monthly (~5M)    | —            | no             |
 
-<sub>*Numbers are proposals to tune. gpt-4o-mini is cheap (~$0.15/1M in, ~$0.60/1M out),
+<sub>*Numbers are proposals to tune. gpt-5.4-mini is a low-cost model (check current OpenAI pricing),
 so budgets can be generous; "no limit" is practically bounded by the token budget.</sub>
 
 - **Schema / code implications:**

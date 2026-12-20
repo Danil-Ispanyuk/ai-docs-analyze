@@ -64,7 +64,7 @@ flowchart LR
 ```
 
 - **Ingestion** — `upload → Supabase Storage → extract (unpdf) → chunk → embed (text-embedding-3-small) → insert into pgvector`.
-- **Query** — `embed question → match_chunks() cosine search → prompt with chunks → stream gpt-4o-mini answer with sources`.
+- **Query** — `embed question → match_chunks() cosine search → prompt with chunks → stream gpt-5.4-mini answer with sources`.
 
 Every `documents` / `chunks` row carries a `user_id`, RLS restricts rows to `auth.uid()`, and the `match_chunks` SQL function filters by owner — a search can never leak another user's chunks.
 
@@ -79,7 +79,7 @@ Every `documents` / `chunks` row carries a `user_id`, RLS restricts rows to `aut
 | LLM plumbing        | Vercel AI SDK v7 (`streamText` + `createUIMessageStream` server, `useChat` client)     |
 | Auth · DB · Storage | Supabase — Postgres + **pgvector** + Auth (`@supabase/ssr`) + Storage, RLS on all data |
 | Schema / migrations | Prisma 7 — **schema + migrations only** (never runtime data access)                    |
-| Models              | OpenAI `text-embedding-3-small` (embeddings) · `gpt-4o-mini` (answers)                 |
+| Models              | OpenAI `text-embedding-3-small` (embeddings) · `gpt-5.4-mini` (answers)                |
 | PDF                 | `unpdf` (server extraction) · `react-pdf` (client preview + highlighting)              |
 | Billing             | Stripe (test mode) — hosted Checkout + signature-verified webhook                      |
 | i18n                | `next-intl` — cookie-based locale, type-safe keys                                      |

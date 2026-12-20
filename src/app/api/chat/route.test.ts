@@ -36,14 +36,34 @@ vi.mock("ai", () => ({
 	convertToModelMessages: async () => [],
 	streamText: (options: { instructions?: string }) => {
 		state.streamText = options;
-		return { toUIMessageStream: () => ({}) };
+		return {
+			consumeStream: async () => {},
+			toUIMessageStream: () =>
+				new ReadableStream({
+					start(controller) {
+						controller.enqueue({ type: "text-start", id: "text-1" });
+						controller.enqueue({ type: "text-delta", id: "text-1", delta: "Answer" });
+						controller.enqueue({ type: "text-end", id: "text-1" });
+						controller.enqueue({ type: "finish" });
+						controller.close();
+					},
+				}),
+		};
 	},
 	createUIMessageStream: (options: { execute: (arg: { writer: unknown }) => Promise<void> }) => {
+		let mergeDrain: Promise<void> = Promise.resolve();
 		const writer = {
 			write: (part: { type: string; data?: unknown }) => state.writes.push(part),
-			merge: () => {},
+			merge: (stream: ReadableStream<{ type: string; data?: unknown }>) => {
+				mergeDrain = (async () => {
+					const reader = stream.getReader();
+					for (let read = await reader.read(); !read.done; read = await reader.read()) {
+						state.writes.push(read.value);
+					}
+				})();
+			},
 		};
-		state.executePromise = options.execute({ writer });
+		state.executePromise = options.execute({ writer }).then(() => mergeDrain);
 		return { __uiStream: true };
 	},
 	createUIMessageStreamResponse: () => new Response(null, { status: 200 }),
