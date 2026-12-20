@@ -1,3 +1,7 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+overrides:
+  # Pin patched versions of transitive deps (flagged critical by `pnpm audit`).
+  proxy-addr: ^2.0.8
+  cross-spawn: ^7.1.1
