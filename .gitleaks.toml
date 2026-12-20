@@ -1,0 +1,8 @@
+title = "ai-document-analyzer gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder env values used only so `next build` compiles in CI"
+regexes = ['''(sk_test|whsec)_placeholder''']
