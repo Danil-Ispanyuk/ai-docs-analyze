@@ -21,7 +21,7 @@
 		"@ai-sdk/openai": "^4.0.4",
 		"@ai-sdk/react": "^4.0.10",
 		"@base-ui/react": "^1.6.0",
-		"@hookform/resolvers": "^5.4.0",
+		"@hookform/resolvers": "^7.0.22",
 		"@hugeicons/core-free-icons": "^4.2.2",
 		"@hugeicons/react": "^1.1.9",
 		"@prisma/client": "^7.8.0",
